@@ -5,28 +5,49 @@ Tested up to: 6.7
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
+Tags: baseos, seo, publish, connect, cms
 
-Kết nối website WordPress với Base OS trong một lần bấm — bài duyệt xong tự đăng lên website.
+Connect WordPress to BaseOS — one click, approved posts publish automatically.
+
+Kết nối WordPress với BaseOS — một lần bấm, bài duyệt xong tự đăng.
 
 == Description ==
 
-1. Cài và kích hoạt plugin (tải gói từ Base OS → Kết nối website → WordPress).
-2. Plugin tự mở trang BaseOS Connect → bấm «Kết nối với Base OS».
-3. Trên Base OS bấm «Cho phép kết nối» → tự quay về WordPress, đã kết nối.
+= English =
 
-Bảo mật: mã cấp phép dùng một lần, sống 5 phút, gắn với đúng tên miền website (PKCE).
-Khóa bí mật chỉ trao đổi giữa máy chủ WordPress và Base OS, lưu mã hóa trong database.
-Website chỉ ghép được vào dự án Base OS có cùng tên miền.
+1. Install the plugin (download from BaseOS → Connect website → WordPress).
+2. Activate — WordPress opens BaseOS Connect.
+3. Click **Allow connection** — you are done. No secret pasted by hand.
 
-Lệnh đăng nhận qua POST /wp-json/baseos/v1/commands (ký Standard Webhooks HMAC).
+Commands arrive at `POST /wp-json/baseos/v1/commands` (Standard Webhooks HMAC).
+Supports Protocol 2.1: upsert, set_state, fetch, find, resolve_url, rotate, SEO meta, media sideload.
+
+Security: one-time auth code (5 min) + PKCE. Site can only pair to a BaseOS project that owns the same domain.
+
+Docs: https://baseos.net/connect · Source org: https://github.com/baseos-net
+
+= Tiếng Việt =
+
+1. Cài plugin (tải từ BaseOS → Kết nối website → WordPress).
+2. Kích hoạt — WordPress mở trang BaseOS Connect.
+3. Bấm **Cho phép kết nối** — xong. Không dán khóa tay.
+
+Lệnh đăng: `POST /wp-json/baseos/v1/commands` (ký HMAC).
+Hỗ trợ Protocol 2.1: upsert, set_state, fetch, find, resolve_url, rotate, SEO, ảnh đại diện.
+
+Bảo mật: mã một lần (5 phút) + PKCE. Chỉ ghép dự án đúng tên miền.
+
+Tài liệu: https://baseos.net/connect · Org: https://github.com/baseos-net
 
 == Installation ==
 
-Tải lên trong Plugin → Cài mới → Tải plugin lên, hoặc chép thư mục `baseos-connector` vào `/wp-content/plugins/`.
+Upload via Plugins → Add New → Upload, or copy `baseos-connector` into `/wp-content/plugins/`.
+
+Tải lên trong Plugin → Cài mới, hoặc chép thư mục vào `/wp-content/plugins/`.
 
 == Changelog ==
 
 = 1.0.0 =
-* Kết nối một chạm (cho phép trên Base OS, không cần nhập mã).
-* Tự mở trang kết nối sau khi kích hoạt; nhắc kết nối trên trang quản trị.
-* Gói tải từ Base OS cài sẵn địa chỉ máy chủ.
+* One-click connect (PKCE authorize). / Kết nối một chạm.
+* Protocol 2.1: find, resolve_url, rotate, defaults / taxonomy_map / post_type.
+* ZIP from BaseOS ships with environment API URL.

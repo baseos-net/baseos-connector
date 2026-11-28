@@ -72,6 +72,7 @@ class BaseOS_REST
             'protocol_supported' => ['2.1', '2.0'],
             'features' => [
                 'post.upsert', 'post.set_state', 'post.fetch', 'post.find',
+                'site.resolve_url', 'connection.rotate', 'fields_mask',
                 'media.sideload', 'seo.meta', 'cache.purge',
             ],
             'time' => gmdate('c'),
@@ -141,6 +142,9 @@ class BaseOS_REST
                 break;
             case 'post.find':
                 $result = $repo->find($data);
+                break;
+            case 'site.resolve_url':
+                $result = $repo->resolve_url($data);
                 break;
             case 'connection.rotate':
                 if (! empty($data['new_secret'])) {
